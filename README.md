@@ -34,6 +34,18 @@ open build/DerivedData/Build/Products/Release/MapMaker.app
 xcodebuild -project MapMaker.xcodeproj -scheme MapMaker -destination 'platform=macOS' -derivedDataPath build/DerivedData test
 ```
 
+## Build the DMG
+
+From the repository root on a Mac with Xcode installed, run
+
+```sh
+./build-dmg.sh
+```
+
+The script builds a fresh Release app for Intel and Apple silicon, verifies the app and disk image, and writes `dist/MapMaker-<version>.dmg`. The version comes from the app. Rebuilding the same version replaces its previous DMG after verification.
+
+Open the DMG and drag MapMaker onto the Applications shortcut. The current build uses ad hoc signing and the script does not notarize it.
+
 ## Edit a map
 
 The app opens an untitled copy of the bundled world map. **File → New** creates a blank map. **File → Open World Sample** loads a fresh copy.
