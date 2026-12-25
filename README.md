@@ -29,6 +29,6 @@ The app opens an untitled copy of the bundled world map. **File → New** create
 
 The Swift files in `Sources/` replace the Objective-C controller, views, and entry point. The bridging header exposes `pointdata.c` for point lists and file I/O, `fractal.c` for subdivision, and `proj.c` for projections and grids. The projection formulas retain the original project's approximations.
 
-The nine original NeXT TIFFs are preserved at their original pixel dimensions as PNGs in `Sources/Images/`. The movement buttons use the five playback images. **About MapMaker** shows the original NeXT icon and the two portraits. The Dock and Finder use `Sources/MapMaker.icns`, generated from `Sources/Images/appicon.png`. Map documents retain their original icon.
+The nine original NeXT TIFFs are preserved at their original pixel dimensions as PNGs in `Sources/Images/`. The movement buttons use SF Symbols. The five original playback images remain in the source archive. **About MapMaker** shows the original NeXT icon and the two portraits. The Dock and Finder use `Sources/MapMaker.icns`, generated from `Sources/Images/appicon.png`. Map documents retain their original icon.
 
 A `.map` file contains one point per line with four whitespace-separated values in order — longitude and latitude in radians, pen state, and grayscale. A pen value of 0 draws to the next point and 1 ends the line. Grayscale runs from 0 (black) to 1 (white). View settings and generated vertices are temporary.

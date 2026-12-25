@@ -6,8 +6,6 @@ final class MapMakerTests: XCTestCase {
     @MainActor
     func testOriginalArtwork() throws {
         let sizes = [
-            (["afbplay", "afplay"], 27, 87),
-            (["abplay", "astop", "aplay"], 87, 87),
             (["brad", "tom"], 54, 79),
             (["mapmaker", "mapdoc"], 48, 48)
         ]

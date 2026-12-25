@@ -15,18 +15,13 @@
 		511529631B59A610D91BDF11 /* mapdoc.png in Resources */ = {isa = PBXBuildFile; fileRef = 5420CB0E833D46F4466C56CD /* mapdoc.png */; };
 		718310663B0CADCDC935ABE9 /* world.map in Resources */ = {isa = PBXBuildFile; fileRef = A05098213A3AE465A4C66B7C /* world.map */; };
 		78C461D5AEA4455CAA82CBA9 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 216AA6F4565EC7CD4812843E /* Cocoa.framework */; };
-		79FD8895552AA3981E612949 /* aplay.png in Resources */ = {isa = PBXBuildFile; fileRef = 25DAF2F08A61F954D93BDDB6 /* aplay.png */; };
 		7BC5ED071B599EE64C446E76 /* MapMakerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 809A812424E2278D20220690 /* MapMakerTests.swift */; };
-		876A54612EED2841BBD8E3B4 /* abplay.png in Resources */ = {isa = PBXBuildFile; fileRef = 2079392DF837DCEFFDE338EF /* abplay.png */; };
-		882E5E7C2745402E090271B2 /* afplay.png in Resources */ = {isa = PBXBuildFile; fileRef = 3312CBF7A6F231CEBDC0FB60 /* afplay.png */; };
 		902B7310248625DE37B011DC /* MapEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1876BE85C31EAE68D8EA01C /* MapEngine.swift */; };
 		9A39745DB8EEF0C57A6143D2 /* pointdata.c in Sources */ = {isa = PBXBuildFile; fileRef = 04AA1D727A368443A13463E4 /* pointdata.c */; };
 		9C36CEAFF15211E0CEEA9156 /* InputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E0DAE3B98FEDEA0E37B7F3A /* InputView.swift */; };
 		B2E12E7987FD2C64EE2DF87A /* brad.png in Resources */ = {isa = PBXBuildFile; fileRef = 0E0584746D55A72D4F5FB113 /* brad.png */; };
-		BEC0A3B0EDF28B44FC7B6087 /* afbplay.png in Resources */ = {isa = PBXBuildFile; fileRef = 3EB9BC8D4FA015D7AFE436CC /* afbplay.png */; };
 		CB73392A4110C7D708FE8853 /* MapMaker.icns in Resources */ = {isa = PBXBuildFile; fileRef = C31995CCFA932D90A9FBF350 /* MapMaker.icns */; };
 		D2641A3C4762DB3FC8BB9CAC /* Workspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00DFD3B388E72C126A9C8E0 /* Workspace.swift */; };
-		ED893DC391B8EB68DD247A50 /* astop.png in Resources */ = {isa = PBXBuildFile; fileRef = 252061184C0D192335D031B8 /* astop.png */; };
 		F3EC4BC77CBB4379EB5AC44B /* tom.png in Resources */ = {isa = PBXBuildFile; fileRef = FF04615D0F7154E659A2FF0F /* tom.png */; };
 		F55CFFC048D5FED2EB580A07 /* MapDocument.icns in Resources */ = {isa = PBXBuildFile; fileRef = 229593C0075803CABD48DC1C /* MapDocument.icns */; };
 		F7C9629FCFBF0A154A4C4207 /* MapMakerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CB60BD104FFA552BECF8214 /* MapMakerApp.swift */; };
@@ -271,11 +266,6 @@
 				718310663B0CADCDC935ABE9 /* world.map in Resources */,
 				F55CFFC048D5FED2EB580A07 /* MapDocument.icns in Resources */,
 				CB73392A4110C7D708FE8853 /* MapMaker.icns in Resources */,
-				876A54612EED2841BBD8E3B4 /* abplay.png in Resources */,
-				BEC0A3B0EDF28B44FC7B6087 /* afbplay.png in Resources */,
-				882E5E7C2745402E090271B2 /* afplay.png in Resources */,
-				79FD8895552AA3981E612949 /* aplay.png in Resources */,
-				ED893DC391B8EB68DD247A50 /* astop.png in Resources */,
 				B2E12E7987FD2C64EE2DF87A /* brad.png in Resources */,
 				511529631B59A610D91BDF11 /* mapdoc.png in Resources */,
 				FED3647F4CEF161B64B94AA8 /* mapmaker.png in Resources */,

@@ -56,13 +56,13 @@ struct Workspace: View {
                     }
                     Divider()
                     Text("Movement").font(.headline)
-                    HStack(spacing: 5) {
-                        playback(.afbplay, "Step backward", width: 30) { turn(1) }
-                        playback(.abplay, "Play backward") { direction = 1 }
-                        playback(.astop, "Stop") { direction = 0 }
+                    HStack {
+                        playback("backward.end.fill", "Step backward") { turn(1) }
+                        playback("backward.fill", "Play backward") { direction = 1 }
+                        playback("stop.fill", "Stop") { direction = 0 }
                             .disabled(direction == 0)
-                        playback(.aplay, "Play forward") { direction = -1 }
-                        playback(.afplay, "Step forward", width: 30) { turn(-1) }
+                        playback("play.fill", "Play forward") { direction = -1 }
+                        playback("forward.end.fill", "Step forward") { turn(-1) }
                     }
                     Picker("Step size", selection: $step) {
                         ForEach((Int(MINROT)...Int(MAXROT)).filter { 360 % $0 == 0 }, id: \.self) { Text("\($0)°") }
@@ -96,21 +96,10 @@ struct Workspace: View {
         document.view.turn(Double(sign * step))
     }
 
-    private func playback(_ image: Artwork, _ label: String, width: CGFloat = 50,
-                          action: @escaping () -> Void) -> some View {
+    private func playback(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(nsImage: image.image)
-                .renderingMode(.original)
-                .resizable()
-                .scaledToFit()
-                .frame(width: width, height: 50)
-                .background(Color(white: 2.0 / 3.0))
-                .border(.white.opacity(0.6))
-                .compositingGroup()
-                .shadow(color: .black.opacity(0.45), radius: 0, x: 1, y: 1)
-                .contentShape(Rectangle())
+            Image(systemName: symbol).frame(maxWidth: .infinity)
         }
-        .buttonStyle(.plain)
         .help(label).accessibilityLabel(label)
     }
 

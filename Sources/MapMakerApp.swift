@@ -121,7 +121,6 @@ private struct AboutView: View {
 
 /// Load the original PNGs once, including during animation and pointer tracking.
 enum Artwork: String, CaseIterable {
-    case afbplay, abplay, astop, aplay, afplay
     case brad, tom, mapmaker, mapdoc
 
     private static let images = Dictionary(uniqueKeysWithValues: allCases.map { item in
