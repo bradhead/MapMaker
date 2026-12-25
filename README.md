@@ -1,6 +1,6 @@
 # MapMaker
 
-A macOS port of Brad Head and Thomas Burkholder’s NeXTSTEP map editor for CS 414. The original source, Interface Builder project, artwork, and executable are preserved on the `1993` branch.
+A macOS port of Brad Head and Thomas Burkholder’s NeXTSTEP map editor for CS 414. The original source, Interface Builder project, artwork, and executable are preserved on the `1990` branch.
 
 ## Build and run
 
