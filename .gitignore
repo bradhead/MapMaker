@@ -1,0 +1,70 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode, Swift Package Manager and CocoaPods
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+.xcode.env.local
+.build/
+**/.swiftpm/xcode/
+Pods/
+
+# Native build products and archives
+*.o
+*.app/
+*.dSYM/
+*.dSYM.zip
+*.xcarchive/
+*.xcresult/
+*.ipa
+*.dmg
+*.pkg
+
+# npm and JavaScript build output
+node_modules/
+.npm/
+npm-debug.log*
+dist/
+bin/
+coverage/
+*.tsbuildinfo
+
+# Expo, React Native and Metro
+.expo/
+.expo-shared/
+web-build/
+expo-env.d.ts
+.metro-cache/
+.metro-health-check*
+*.jsbundle
+
+# Android builds and local SDK settings
+.gradle/
+.cxx/
+.externalNativeBuild/
+local.properties
+*.apk
+*.aab
+
+# Local signing credentials
+credentials.json
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.provisionprofile
+*.jks
+*.keystore
+!debug.keystore
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template

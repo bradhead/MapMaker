@@ -1,0 +1,30 @@
+MANIFEST:
+
+The tar file should contain:
+
+README
+MANIFEST			this file.
+IB.proj
+Makefile
+Makefile.preamble
+MapMaker			**executable, system 1.0
+MapMaker.iconheader
+MapMaker.nib
+MapMaker_main.m
+ControlObject.[hm]
+InputView.[hm]
+OutputView.[hm]
+constants.h
+fractal.[ch]
+pointdata.[ch]
+proj.[ch]
+abplay.tiff
+afbplay.tiff
+afplay.tiff
+aplay.tiff
+astop.tiff
+brad.tiff
+tom.tiff
+mapdoc.tiff
+mapmaker.tiff
+world.map			sample data file.
