@@ -1,6 +1,26 @@
 # MapMaker
 
-A macOS port of Brad Head and Thomas Burkholder’s NeXTSTEP map editor for CS 414. The original source, Interface Builder project, artwork, and executable are preserved on the `1990` branch.
+MapMaker is a macOS port of the interactive map editor that Brad Head and Thomas Burkholder built on NeXTSTEP in 1990. The [`1990-NEXTSTEP` branch](https://github.com/bradhead/MapMaker/tree/1990-NEXTSTEP) preserves the original source, Interface Builder project, artwork, and executable.
+
+## Two weeks at UBC, 1990
+
+*By Brad Head*
+
+I hadn’t seen MapMaker run in 30 years. Seeing that globe turn again is so cool. It brings back just how proud Thomas and I were when we built it.
+
+We built MapMaker in two weeks for CS 414, the computer graphics course at the University of British Columbia. I drew on my surveying background to write the map projections. Thomas was the NeXT representative at UBC, and he knew his way around a NeXT computer.
+
+We wrote MapMaker in C and Objective-C. You could draw a coastline, drag individual points around, and see how the same lines looked in seven different map projections. You could use fractal geometry to give the coastline a little more detail, then set the globe spinning. To make the animation run smoothly, we calculated the frames ahead of time and played them back from memory.
+
+We got **100% on the project, plus a 20% bonus**. I still like the sound of 120%.
+
+## Coming home, 2026
+
+Thirty-six years after we wrote it, MapMaker runs on Apple Silicon. SwiftUI and AppKit now do much of the interface work we did in Objective-C, but the C code Thomas and I wrote still draws the world. You can even open **About MapMaker** and see our two little black-and-white portraits, right down to the original “All Rights Ridiculed.”
+
+There’s something poetic about where it runs today. NeXTSTEP became part of the foundation of macOS. In a way, MapMaker has come home.
+
+And now I get to share it with my kids.
 
 ## Build and run
 
