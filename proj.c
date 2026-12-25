@@ -9,9 +9,8 @@
 ** December 1990
 */
 
-#import "proj.h"
-#import "pointdata.h"
-#import "appkit/graphics.h"
+#include "proj.h"
+#include "pointdata.h"
 
 /********************* THE MAP PROJECTIONS (Forward Sol'n) **********************************/
 
@@ -109,13 +108,8 @@ float dl;
 dl = posn->x  - init->lon0;
 
 pp->x = init->radius*cos(posn->y)*sin(dl); 
-if ((posn->y != -PI) && (posn->y != PI))
-	pp->y = init->radius*(cos(init->phi1)*sin(posn->y) - 
+pp->y = init->radius*(cos(init->phi1)*sin(posn->y) -
 	sin(init->phi1)*cos(posn->y)*cos(dl));
-else
-	pp->y = init->radius*cos(posn->y)*cos(dl);
-if (posn->y == PI)							/* conditionals for line removal */
-	pp->y = - pp->y;
 cos_c = sin(init->phi1)*sin(posn->y)+cos(init->phi1)*cos(posn->y)*cos(dl);
 if (cos_c < 0)
 	pp->pen = SKIP;
@@ -126,7 +120,7 @@ return 0;
 int Sinusoidal(Point *posn, ProjParam *init, Point *pp)
 {
 float coef;
-float xofs;
+
 
 coef = init->radius*cos(posn->y - init->phi1);
 pp->x = (posn->x - init->lon0)*coef ; 
@@ -161,7 +155,6 @@ return 0;
 int None(Point *posn, ProjParam *init, Point *pp)
 { 
 float dl; 
-float Len;
 float coef;
 coef = init->radius;
 dl = posn->x - init->lon0;
@@ -190,8 +183,8 @@ return 0;
  Point framept;
  framept.pencolour = NX_DKGRAY;
    for (lon = -180;lon <= 180;lon += 360) {
- 	for (lat = -75;lat <= 75;lat += 5)  {
-		if (lat == 75)
+	for (lat = -INPUT_LATITUDE_LIMIT;lat <= INPUT_LATITUDE_LIMIT;lat += 5)  {
+		if (lat == INPUT_LATITUDE_LIMIT)
 			framept.pen = UP;
 		else
 			framept.pen = DOWN;
@@ -250,7 +243,7 @@ gridpt.pen = DOWN;
 ** Compute the lines of latitude
 */
 
-for (lat = -75;lat <= 75;lat += 15) { 
+for (lat = -INPUT_LATITUDE_LIMIT;lat <= INPUT_LATITUDE_LIMIT;lat += 15) {
 	for (lon = -180;lon <= 180; lon += 5)
 		{ 
 		if (lon == 180 )
@@ -267,9 +260,9 @@ for (lat = -75;lat <= 75;lat += 15) {
 */
 
 for (lon =  -180;lon < 180; lon += 15) {
-	for (lat = -75;lat <= 75;lat += 5 ) 
+	for (lat = -INPUT_LATITUDE_LIMIT;lat <= INPUT_LATITUDE_LIMIT;lat += 5 )
 		{
-		if (lat == 75)
+		if (lat == INPUT_LATITUDE_LIMIT)
 			gridpt.pen = UP;
 		else
 			gridpt.pen = DOWN;
@@ -303,6 +296,8 @@ for (i = gotoPointInList(inlist,0,&pt);(i);i=gotoNextPointInList(inlist,&pt))
 	
 	pp = *pt;
 	split = (*proj)(pt,init,&pp);
+	if (!isfinite(pp.x) || !isfinite(pp.y))
+		pp.pen = SKIP;
 	if ((old.pen == DOWN) && (pp.pen == SKIP)) 
 		old.pen = UP;
 	if (split  != oldsplit)
@@ -314,7 +309,7 @@ for (i = gotoPointInList(inlist,0,&pt);(i);i=gotoNextPointInList(inlist,&pt))
 	old = pp;
 	oldsplit = split;
 	}
-if (inlist->quantity) {
+if (inlist->quantity && pp.pen != SKIP) {
 	pp.pen = UP;
 	addToPointList(outlist,&pp);
 	}
@@ -385,7 +380,7 @@ switch (init->proj)				/* select the appropriate projection to compute */
 		break;
 	default: break;
 	}
+freePointList(&grid);
+freePointList(&frame);
 return 1;
 }
-
-

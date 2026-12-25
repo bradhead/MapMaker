@@ -1,3 +1,4 @@
+#pragma once
 /*
 ** fractal.h
 ** header file for fractal.c
@@ -12,6 +13,8 @@
 /* fractal.h. */
 
 
+#include "proj.h"
+
 typedef struct FractValues {
 	int Fractalize;
 	float f;
@@ -19,9 +22,6 @@ typedef struct FractValues {
 	float StdDev;
 	} FractValues;
 	
-float Gauss();
+float Gauss(void);
 void insertFSegments(PointList *pin, PointList *pout,ProjParam *pparam);
-void Fract(Point a, Point b, float StdDev, PointList *plist);
-int setFValues(int Fractalize, float H, float StdDev);
-
-
+void setFValues(int Fractalize, float H, float StdDev);

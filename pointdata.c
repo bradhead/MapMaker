@@ -1,16 +1,13 @@
-#import <stdio.h>
-#import <stdlib.h>
-#import "pointdata.h"
-#import "appkit/graphics.h"
-#import <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "pointdata.h"
+#include <math.h>
 
 /* This is pointdata.c. */
 
 void newPointList(PointList *p)
 {
-	p->head = NULL;
-	p->tail = NULL;
-	p->quantity = 0;
+	*p = (PointList){0};
 }
 
 void freePointList(PointList *p)
@@ -21,9 +18,7 @@ void freePointList(PointList *p)
 		p->head = p->head->next;
 		free(t);
 	}
-	p->head = NULL;
-	p->tail = NULL;
-	p->quantity = 0;
+	*p = (PointList){0};
 }
 
 int addBlockTo(PointList *p)
@@ -92,7 +87,7 @@ int removeFromPointList(PointList *p,int index)
 	int t = 1;
 	
 	g = NULL;
-	if (index >= p->quantity)
+	if (index < 0 || index >= p->quantity)
 		return 0;
 		
 	for(s = p->head;((s) && (t));) {
@@ -117,11 +112,13 @@ int removeFromPointList(PointList *p,int index)
 					p->tail = NULL;
 			}
 			free(s);
-		} else
+		} else {
 			eliminate(s->block,s->contains,(index - (sum - s->contains)));
+			s->contains--;
+		}
 	else
 		return 0;
-	s->contains--;
+	p->curr = NULL;
 	p->quantity--;
 	return 1;
 }
@@ -146,7 +143,7 @@ int insertInPointListAt(PointList *p,Point *pt, int index)
 	
 	if (pt->pen == SKIP)
 		return 1;
-	if (index > p->quantity)
+	if (index < 0 || index > p->quantity)
 		return 0;
 	if (index == p->quantity)
 		return addToPointList(p,pt);
@@ -169,8 +166,10 @@ int insertInPointListAt(PointList *p,Point *pt, int index)
 					/* so we insert a node. */
 					g = s->next;
 					s->next = (pointNode *)malloc(sizeof(pointNode));
-					if (!(s->next))
-	 					return 0;
+					if (!(s->next)) {
+						s->next = g;
+						return 0;
+					}
 					s->next->block[0] = s->block[(BLOCKSIZE-1)];
 					s->next->next = g;
 					s->next->contains = 1;
@@ -229,7 +228,7 @@ int gotoPointInList(PointList *p,int index,Point **pt)
 
 int gotoNextPointInList(PointList *p, Point **pt)
 {
-	if (p->currtot >= (p->quantity-1))
+	if (!p->curr || p->currtot >= (p->quantity-1))
 		return 0;
 	if ((p->currpos+1) == p->curr->contains) {
 		p->curr = p->curr->next;
@@ -278,38 +277,38 @@ void doTestShape(PointList *p)
 	addToPointList(p,&pt);
 }
 
-int savePointList(PointList *p,char *fn)
+int savePointList(PointList *p, const char *fn)
 {
-	FILE *fp;
-	int t;
+	FILE *fp = fopen(fn, "w");
+	if (!fp) return 0;
+
 	Point *pt;
-	
-	/* attempt to write the PointList. */
-	fp = fopen(fn,"w");
-	if (fp) {
-		for(t=gotoPointInList(p,0,&pt);t;t=gotoNextPointInList(p,&pt))
-			fprintf(fp,"%f %f %d %f\n",pt->x,pt->y,pt->pen,pt->pencolour);
-		fclose(fp);
-		return 1;
-	} else
-		return 0;
+	for (int more = gotoPointInList(p, 0, &pt); more; more = gotoNextPointInList(p, &pt)) {
+		if (fprintf(fp, "%f %f %d %f\n", pt->x, pt->y, pt->pen, pt->pencolour) < 0) {
+			fclose(fp);
+			return 0;
+		}
+	}
+	return fclose(fp) == 0;
 }
 
-int loadPointList(PointList *p,char *fn)
+int loadPointList(PointList *p, const char *fn)
 {
-	FILE *fp;
+	FILE *fp = fopen(fn, "r");
+	if (!fp) return 0;
+
 	Point pt;
-	int t;
-	
-	fp = fopen(fn,"r");
-	if (fp) {
-		for(t = fscanf(fp,"%f %f %d %f\n",&(pt.x),&(pt.y),&(pt.pen),&(pt.pencolour)); (t == 4);
-			t = fscanf(fp,"%f %f %d %f\n",&(pt.x),&(pt.y),&(pt.pen),&(pt.pencolour)))
-			addToPointList(p,&pt);
-		fclose(fp);
-		return 1;
-	} else
-		return 0;
+	int fields;
+	while ((fields = fscanf(fp, "%f %f %d %f", &pt.x, &pt.y, &pt.pen, &pt.pencolour)) == 4) {
+		if (!(fabsf(pt.x) <= 3.141593f && fabsf(pt.y) <= 1.570797f) ||
+		    (pt.pen != UP && pt.pen != DOWN) ||
+		    !(pt.pencolour >= 0 && pt.pencolour <= 1) || !addToPointList(p, &pt)) {
+			fclose(fp);
+			return 0;
+		}
+	}
+	int complete = fields == EOF && !ferror(fp);
+	return fclose(fp) == 0 && complete;
 }
 
 int nearestPointInList(PointList *p,Point **pt,float x,float y,int *index)
@@ -337,5 +336,3 @@ int nearestPointInList(PointList *p,Point **pt,float x,float y,int *index)
 	}
 	return 1;
 }
-
-	

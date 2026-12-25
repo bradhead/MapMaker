@@ -1,3 +1,4 @@
+#pragma once
 /*
 ** proj.h
 ** header file for proj.c
@@ -10,11 +11,11 @@
 ** December 1990
 */
 
-#import <stdio.h>
-#import <math.h>
-#import "pointdata.h"
+#include <stdio.h>
+#include <math.h>
+#include "pointdata.h"
 
-#define  PI 3.14159
+#include "constants.h"
 #define toRADS 0.0174532
 
 /*
@@ -47,16 +48,3 @@ void ComputePoints(int (*proj)(Point *posn, ProjParam *init, Point *pp), ProjPar
  int convertPoints(PointList *pin, PointList *pout, int gridon, ProjParam *init);
  void DoGrid(PointList *gridlist);
  void DoFrame(PointList *framelist);
-  
-
-
-
- 
-
-
-
-
-
-
-
-
